@@ -188,7 +188,7 @@ public class CollectorsExample {
                 )));
 
                 print("---------------------------------------------------------------------");
-                print("                         17. Collectors.toMap                        ");
+                print("                         17. Collectors.toConcurrentMap                        ");
                 print("---------------------------------------------------------------------");
                 Map<Integer, User> idToName2 = users.stream().collect(Collectors.toConcurrentMap(u -> u.id, u -> u, (a, b)-> a));
                 println(idToName2);
@@ -211,7 +211,7 @@ public class CollectorsExample {
                 println(maxSalaryUser);
 
                 print("---------------------------------------------------------------------");
-                print("                         20. Collectors.maxBy                        ");
+                print("                         20. Collectors.teeing                        ");
                 print("---------------------------------------------------------------------");
                 Map<String, Object> tee = users.stream().collect(
                         Collectors.teeing(

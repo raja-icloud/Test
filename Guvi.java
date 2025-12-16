@@ -1,22 +1,19 @@
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Comparator;
 import java.util.List;
-import java.util.Random;
-import java.util.stream.Collectors;
-import java.util.stream.DoubleStream;
-import java.util.stream.IntStream;
-import java.util.stream.LongStream;
-import java.util.stream.Stream;
 
 public class Guvi {
     public static void main(String[] args) {
-        Stream<Integer> numbers = Stream.of(55, 77, 33, 21, 89);
-        Integer[] numList = (Integer[]) numbers.sorted((a, b) -> a - b).toArray();
+        // -------- REAL-TIME DATA (Users from DB / API) --------
+        User u1 = new User(1, "user1", "chennai", 10000, List.of("sports"));
+        User u2 = new User(2, "user2", "trichy", 50000, List.of("music", "sports"));
+        User u3 = new User(3, "user3", "trichy", 40000, List.of("music"));
+        User u4 = new User(4, "user4", "chennai", 70000, List.of("art"));
+        User u5 = new User(5, "user5", "chennai", 70000, List.of("art"));
 
-        System.out.println(numList);
+        List<User> users = new ArrayList<>(Arrays.asList(u5, u4, u3, u1, u2));
 
-                
+        System.out.println(users.stream().filter(u -> u.getCity().equals("chennai")).toList());
     }
 
 }
